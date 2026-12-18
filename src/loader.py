@@ -1,31 +1,45 @@
-"""
-Data loading module for the Ecommerce Sales Analysis Pipeline.
-Handles reading the raw dataset from disk.
-"""
+"""Data loading module for the Ecommerce Sales Analysis Pipeline."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+from typing import Optional
 
 import pandas as pd
-import logging
+
+from src.logger import get_logger
+
+logger = get_logger(__name__)
 
 
 class Loader:
     """Loads raw sales data from a CSV file into a DataFrame."""
 
-    def __init__(self, file_path):
-        self.filepath = file_path
+    def __init__(self, file_path: str | Path) -> None:
+        self.filepath: Path = Path(file_path)
+        self.log: logging.Logger = logger
 
-    def load_data(self):
-        """
-        Read the CSV file at self.filepath.
-
-        Returns:
-            pd.DataFrame on success, or None if loading fails.
-        """
+    def load_data(self) -> Optional[pd.DataFrame]:
+        """Load and return the CSV dataset, or None if loading fails."""
         try:
-            logging.info("Loading dataset...")
+            self.log.info("Loading dataset from %s", self.filepath)
+
+            if not self.filepath.is_file():
+                self.log.error("Dataset file not found: %s", self.filepath)
+                return None
+
             df = pd.read_csv(self.filepath)
-            logging.info("Dataset loaded successfully")
-            logging.info(f"Dataset shape: {df.shape}")
+            if df.empty:
+                self.log.warning("Dataset is empty: %s", self.filepath)
+                return None
+
+            self.log.info("Dataset loaded successfully with shape %s", df.shape)
             return df
-        except Exception as e:
-            logging.error(f"Error loading dataset: {e}")
+
+        except (pd.errors.EmptyDataError, pd.errors.ParserError) as exc:
+            self.log.error("Invalid or corrupt CSV '%s': %s", self.filepath, exc)
+            return None
+        except Exception as exc:
+            self.log.exception("Unexpected error loading '%s': %s", self.filepath, exc)
             return None
