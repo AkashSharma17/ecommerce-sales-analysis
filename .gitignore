@@ -17,3 +17,7 @@ __pycache__/
 logs/*.log
 *.db
 *.sqlite
+data/cleaned/
+data/processed/
+data/sql_outputs/
+visualization/
