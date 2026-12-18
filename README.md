@@ -1,19 +1,37 @@
 # Ecommerce Sales Analysis Pipeline
 
-An end-to-end data analytics pipeline that processes raw ecommerce order data to deliver business KPIs, cleaned datasets, and visual insights.
+An end-to-end analytics pipeline that processes raw ecommerce order data to deliver SQL queries, cleaned datasets, visual charts, and an interactive Tableau dashboard.
 
 ---
 
 ## Project Overview
 
-This pipeline automates the full analytics lifecycle for ecommerce sales data:
+This pipeline covers the full analytics workflow for ecommerce sales data:
 
 - Data ingestion and validation
 - Cleaning (duplicates, missing values, data types, anomalies)
 - Feature engineering (revenue, monthly and yearly breakdowns)
-- Business metrics and KPI calculation
-- Automated chart generation
-- Export of cleaned and processed datasets separately for traceability
+- SQL schema setup and business queries
+- Automated chart generation and interactive BI reporting
+- Separate export of cleaned and processed datasets for traceability
+
+---
+
+## Interactive Dashboard
+
+Overview of the E-Commerce Sales Performance dashboard with dynamic currency switching (**USD / PKR**) across monthly trends, regions, and top-selling products.
+
+![E-Commerce Sales Dashboard (USD)](dashboard/sales-dashboard-usd.png)
+
+<details>
+<summary>View PKR currency toggle preview</summary>
+
+![E-Commerce Sales Dashboard (PKR)](dashboard/sales-dashboard-pkr.png)
+
+</details>
+
+- [Live Tableau Dashboard](https://public.tableau.com/app/profile/akash.sharma8/viz/E-CommerceSalesPerformance_17975264470380/Dashboard1)
+- [Tableau Public Profile](https://public.tableau.com/app/profile/akash.sharma8)
 
 ---
 
@@ -21,10 +39,9 @@ This pipeline automates the full analytics lifecycle for ecommerce sales data:
 
 | Tool | Purpose |
 |------|---------|
-| Python 3.8+ | Core runtime |
-| Pandas | Data manipulation and analysis |
-| Matplotlib | Chart generation |
-| Seaborn | Statistical visualization |
+| Python 3.8+ | Core runtime and pipeline scripts |
+| SQL | Schema setup and business querying |
+| Tableau | Interactive dashboarding and currency switching |
 
 ---
 
@@ -39,7 +56,7 @@ This pipeline automates the full analytics lifecycle for ecommerce sales data:
 
 ```bash
 # Clone the repository
-git clone https://github.com/AkashSharma17/ecommerce-sales-analysis.git
+git clone [https://github.com/AkashSharma17/ecommerce-sales-analysis.git](https://github.com/AkashSharma17/ecommerce-sales-analysis.git)
 cd ecommerce-sales-analysis
 
 # Create and activate a virtual environment
@@ -61,10 +78,16 @@ python main.py
 
 ## Project Structure
 
-```
-Ecommerce_project/
-├── main/
-│   └── main.py                  # Pipeline orchestrator
+```text
+ecommerce-sales-analysis/
+├── main.py                      # Pipeline orchestrator
+├── dashboard/
+│   ├── E-Commerce Sales Performance.twb
+│   ├── sales-dashboard-usd.png
+│   └── sales-dashboard-pkr.png
+├── sql/
+│   ├── 01_schema_and_setup.sql
+│   └── 02_business_queries.sql
 ├── src/
 │   ├── logger.py                # Logging configuration
 │   ├── loader.py                # Data ingestion
@@ -79,7 +102,7 @@ Ecommerce_project/
 │   └── processed/               # Feature-engineered dataset
 ├── visualization/               # Generated charts (PNG)
 ├── logs/                        # Execution logs
-├── setup_project.py             # One-time folder structure initializer
+├── setup_project.py             # Folder structure initializer
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -111,11 +134,9 @@ The pipeline expects a CSV file at `data/raw/raw_data.csv` with the following co
 - Monthly sales trend
 - Highest revenue-generating product
 
-### Charts
-- **Top 10 Selling Products** — Horizontal bar chart
-- **Monthly Sales Trend** — Line chart with filled area
-- **Sales Distribution by Region** — Donut chart
-- **Quantity Distribution** — Histogram with KDE
+### Dashboard & Charts
+- **Tableau Dashboard:** KPI cards, monthly sales trend, regional sales, top products, price vs. quantity, and USD/PKR switcher
+- **Exported Visualizations:** Charts saved under `visualization/`
 
 ### Exported Datasets
 - `data/cleaned/clean_sales_data.csv` — Cleaned dataset before feature engineering
@@ -130,17 +151,18 @@ The pipeline expects a CSV file at `data/raw/raw_data.csv` with the following co
 | **Data Engineering** | End-to-end pipeline from raw ingestion to structured output |
 | **Data Cleaning** | Null handling, type normalization, duplicate and anomaly removal |
 | **Feature Engineering** | Deriving revenue, month, and year from transactional fields |
-| **Business Intelligence** | KPI computation across products, regions, and time periods |
-| **Data Visualization** | Professional chart design using Matplotlib and Seaborn |
+| **SQL Analytics** | Schema setup and analytical queries |
+| **Business Intelligence** | Interactive Tableau reporting with dynamic currency views |
 | **Logging** | Dual-handler logging to file and console |
-| **Project Architecture** | Modular, production-style Python project organization |
+| **Project Architecture** | Modular Python project organization |
 
 ---
 
 ## Author
 
-**Akash Sharma**
-GitHub: [@AkashSharma17](https://github.com/AkashSharma17)
+**Akash Sharma**  
+GitHub: [@AkashSharma17](https://github.com/AkashSharma17)  
+Tableau Public: [akash.sharma8](https://public.tableau.com/app/profile/akash.sharma8)
 
 ---
 
