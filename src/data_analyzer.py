@@ -54,21 +54,21 @@ class DataAnalyzer:
         )
 
     def monthly_sales_trend(self) -> pd.Series:
-        """Return the number of order records per month."""
-        if self.df.empty or not self._has_columns("Order_Date", "Quantity"):
-            return pd.Series(dtype="int64")
+        """Return total revenue (Total_Sales) per month."""
+        if self.df.empty or not self._has_columns("Order_Date", "Total_Sales"):
+            return pd.Series(dtype="float64")
 
         order_dates = pd.to_datetime(self.df["Order_Date"], errors="coerce")
         valid_mask = order_dates.notna()
         if not valid_mask.any():
             logger.warning("No valid 'Order_Date' values found for monthly sales trend.")
-            return pd.Series(dtype="int64")
+            return pd.Series(dtype="float64")
 
         periods = order_dates[valid_mask].dt.to_period("M")
         return (
             self.df.loc[valid_mask]
-            .groupby(periods)["Quantity"]
-            .count()
+            .groupby(periods)["Total_Sales"]
+            .sum()
             .sort_index()
         )
 
