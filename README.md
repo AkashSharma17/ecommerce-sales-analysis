@@ -1,171 +1,64 @@
-# Ecommerce Sales Analysis Pipeline
+# Ecommerce Sales Analysis (Python + SQL + Tableau)
 
-An end-to-end analytics pipeline that processes raw ecommerce order data to deliver SQL queries, cleaned datasets, visual charts, and an interactive Tableau dashboard.
+I cleaned and analyzed ecommerce orders from January to April 2026 to see which products and regions bring in the most revenue.
 
----
+**[View the live dashboard](https://public.tableau.com/views/E-CommerceSalesPerformance_17975264470380/Dashboard1)**
 
-## Project Overview
+## Dashboard
 
-This pipeline covers the full analytics workflow for ecommerce sales data:
+You can switch the dashboard between USD and PKR.
 
-- Data ingestion and validation
-- Cleaning (duplicates, missing values, data types, anomalies)
-- Feature engineering (revenue, monthly and yearly breakdowns)
-- SQL schema setup and business queries
-- Automated chart generation and interactive BI reporting
-- Separate export of cleaned and processed datasets for traceability
-
----
-
-## Interactive Dashboard
-
-Overview of the E-Commerce Sales Performance dashboard with dynamic currency switching (**USD / PKR**) across monthly trends, regions, and top-selling products.
-
-![E-Commerce Sales Dashboard (USD)](dashboard/sales-dashboard-usd.png)
+![E-commerce sales dashboard in USD](dashboard/sales-dashboard-usd.png)
 
 <details>
-<summary>View PKR currency toggle preview</summary>
+<summary>See the PKR view</summary>
 
-![E-Commerce Sales Dashboard (PKR)](dashboard/sales-dashboard-pkr.png)
+![E-commerce sales dashboard in PKR](dashboard/sales-dashboard-pkr.png)
 
 </details>
 
-- [Live Tableau Dashboard](https://public.tableau.com/app/profile/akash.sharma8/viz/E-CommerceSalesPerformance_17975264470380/Dashboard1)
-- [Tableau Public Profile](https://public.tableau.com/app/profile/akash.sharma8)
+## Key numbers
 
----
+| Orders | Units sold | Revenue (USD) | Average order value (USD) |
+|--------|------------|---------------|---------------------------|
+| 196 | 298 | 93,730 | 478.21 |
 
-## Tech Stack
+## What I found
 
-| Tool | Purpose |
-|------|---------|
-| Python 3.8+ | Core runtime and pipeline scripts |
-| SQL | Schema setup and business querying |
-| Tableau | Interactive dashboarding and currency switching |
+- Laptops bring in about 57% of revenue (USD 53,400).
+- East is the top region with USD 23,870, about 25% of revenue.
+- Central is the smallest region with USD 10,580.
 
----
+## How the project works
 
-## Quick Start
+Python loads 200 raw rows, fills missing values, removes 4 invalid rows and adds sales, month and year columns. The clean data goes into a SQLite database, where SQL queries cover KPIs, monthly growth, product rankings and regional performance.
 
-### Prerequisites
+## Tools
 
-- Python 3.8 or higher
-- pip
+Python, Pandas, SQL (SQLite) and Tableau Public
 
-### Installation
+## Run it yourself
+
+You'll need Python 3.8 or newer.
 
 ```bash
-# Clone the repository
-git clone [https://github.com/AkashSharma17/ecommerce-sales-analysis.git](https://github.com/AkashSharma17/ecommerce-sales-analysis.git)
+git clone https://github.com/AkashSharma17/ecommerce-sales-analysis.git
 cd ecommerce-sales-analysis
 
-# Create and activate a virtual environment
-python -m venv venv
-source .venv/bin/activate        # macOS / Linux
-venv\Scripts\activate           # Windows
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 
-# Install dependencies
 pip install -r requirements.txt
+python3 main.py
 ```
 
-### Run the Pipeline
+## Project structure
 
-```bash
-python main.py
-```
-
----
-
-## Project Structure
-
-```text
-ecommerce-sales-analysis/
-├── main.py                      # Pipeline orchestrator
-├── dashboard/
-│   ├── E-Commerce Sales Performance.twb
-│   ├── sales-dashboard-usd.png
-│   └── sales-dashboard-pkr.png
-├── sql/
-│   ├── 01_schema_and_setup.sql
-│   └── 02_business_queries.sql
-├── src/
-│   ├── logger.py                # Logging configuration
-│   ├── loader.py                # Data ingestion
-│   ├── data_cleaner.py          # Cleaning and validation
-│   ├── feature_engineering.py   # Derived metrics
-│   ├── data_analyzer.py         # Business KPI computation
-│   ├── visualizer.py            # Chart generation
-│   └── exporter.py              # Data export
-├── data/
-│   ├── raw/                     # Original input data
-│   ├── cleaned/                 # Post-cleaning dataset
-│   └── processed/               # Feature-engineered dataset
-├── visualization/               # Generated charts (PNG)
-├── logs/                        # Execution logs
-├── setup_project.py             # Folder structure initializer
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
----
-
-## Input Data Format
-
-The pipeline expects a CSV file at `data/raw/raw_data.csv` with the following columns:
-
-| Column | Format | Description |
-|--------|--------|-------------|
-| `Order_ID` | Integer | Unique order identifier |
-| `Product` | String | Product name |
-| `Quantity` | Float | Units ordered |
-| `Price_Per_Unit` | Float | Unit selling price |
-| `Order_Date` | `YYYY-MM-DD` | Date of order |
-| `Customer_Region` | String | Customer region |
-
----
-
-## Generated Outputs
-
-### Business Metrics & KPIs
-- Total revenue across all orders
-- Top 5 selling products by quantity
-- Sales and order volume by region
-- Monthly sales trend
-- Highest revenue-generating product
-
-### Dashboard & Charts
-- **Tableau Dashboard:** KPI cards, monthly sales trend, regional sales, top products, price vs. quantity, and USD/PKR switcher
-- **Exported Visualizations:** Charts saved under `visualization/`
-
-### Exported Datasets
-- `data/cleaned/clean_sales_data.csv` — Cleaned dataset before feature engineering
-- `data/processed/processed_sales_data.csv` — Final dataset with engineered features
-
----
-
-## Skills & Concepts Covered
-
-| Area | Details |
-|------|---------|
-| **Data Engineering** | End-to-end pipeline from raw ingestion to structured output |
-| **Data Cleaning** | Null handling, type normalization, duplicate and anomaly removal |
-| **Feature Engineering** | Deriving revenue, month, and year from transactional fields |
-| **SQL Analytics** | Schema setup and analytical queries |
-| **Business Intelligence** | Interactive Tableau reporting with dynamic currency views |
-| **Logging** | Dual-handler logging to file and console |
-| **Project Architecture** | Modular Python project organization |
-
----
-
-## Author
-
-**Akash Sharma**  
-GitHub: [@AkashSharma17](https://github.com/AkashSharma17)  
-Tableau Public: [akash.sharma8](https://public.tableau.com/app/profile/akash.sharma8)
-
----
+- `src/` has the Python code for loading, cleaning, analysis and charts
+- `sql/` has the table setup and business queries
+- `dashboard/` has the Tableau workbook and screenshots
+- `data/raw/` has the original data
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+[MIT](LICENSE)
